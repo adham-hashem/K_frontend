@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# Keenenter Chat - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This is the React frontend for the Keenenter Web Chat Application. It contains both the visitor chat widget and the administrative portal dashboard.
 
-Currently, two official plugins are available:
+## Setup Instructions
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Install Dependencies**
+   Run the following command in your terminal to install the project dependencies:
+   ```bash
+   npm install
+   ```
 
-## React Compiler
+   *Note: If you are running on Windows, you may need to install the native platform binding for Vite/Rolldown locally:*
+   ```bash
+   npm install @rolldown/binding-win32-x64-msvc --no-save
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. **Configure Environment Variables**
+   Create a `.env` file in the root of the frontend folder and configure the API URL of your backend:
+   ```env
+   VITE_API_BASE_URL=http://localhost:5276
+   ```
 
-## Expanding the Oxlint configuration
+3. **Run Development Server**
+   Start the local development server:
+   ```bash
+   npm run dev
+   ```
+   The application will run locally at `http://localhost:5173`.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+4. **Build for Production**
+   Generate production-ready assets:
+   ```bash
+   npm run build
+   ```
+   The output files will be built in the `dist` directory.

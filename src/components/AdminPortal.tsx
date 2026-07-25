@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { User, Lock, Mail, Loader2, LogOut, Search, MessageSquare, Phone, CheckCircle, UserCheck, Send } from 'lucide-react';
+import { User, Lock, Mail, Loader2, LogOut, Search, MessageSquare, Phone, CheckCircle, UserCheck, Send, ArrowLeft } from 'lucide-react';
 import { authApi, chatApi } from '../services/api';
 import { createSignalRConnection } from '../services/signalr';
 import { HubConnection, HubConnectionState } from '@microsoft/signalr';
@@ -501,7 +501,7 @@ export const AdminPortal: React.FC = () => {
   }
 
   return (
-    <div className="admin-dashboard">
+    <div className={`admin-dashboard ${selectedConversation ? 'has-selection' : ''}`}>
       {}
       <div className="admin-sidebar">
         <div className="admin-sidebar-header">
@@ -615,6 +615,9 @@ export const AdminPortal: React.FC = () => {
           <>
             {}
             <div className="admin-pane-header">
+              <button className="btn-back-sidebar" onClick={() => setSelectedConversation(null)} title="Back to list">
+                <ArrowLeft size={20} />
+              </button>
               <div className="visitor-profile-info">
                 <div className="visitor-profile-name">{selectedConversation.visitorName}</div>
                 <div className="visitor-meta-row">

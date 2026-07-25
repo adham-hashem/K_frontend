@@ -14,6 +14,7 @@ function App() {
           <span>Keenenter</span>
         </div>
         
+        
         <nav className="nav-links">
           <button 
             className={`btn-nav ${currentView === 'visitor' ? 'active' : ''}`}

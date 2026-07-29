@@ -193,6 +193,9 @@ export const AdminPortal: React.FC = () => {
             if (prev.some((m) => m.id === mappedMsg.id)) return prev;
             return [...prev, mappedMsg];
           });
+          if (mappedMsg.senderType === 0) {
+            chatApi.markAsRead(mappedMsg.conversationId).catch(console.error);
+          }
         }
 
         
@@ -319,7 +322,12 @@ export const AdminPortal: React.FC = () => {
     setSelectedConversation(conv);
     await loadMessages(conv.id);
 
-    
+    try {
+      await chatApi.markAsRead(conv.id);
+    } catch (e) {
+      console.warn('Failed to mark messages as read:', e);
+    }
+
     setConversations((prev) => 
       prev.map((c) => c.id === conv.id ? { ...c, unreadCount: 0 } : c)
     );

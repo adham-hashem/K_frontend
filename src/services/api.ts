@@ -76,6 +76,10 @@ export const chatApi = {
     const response = await api.post(`/Chat/conversations/${id}/close`);
     return response.data;
   },
+  markAsRead: async (id: string) => {
+    const response = await api.post(`/Chat/conversations/${id}/read`);
+    return response.data;
+  },
 };
 
 export default api;
